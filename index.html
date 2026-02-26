@@ -1,0 +1,2433 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ja'el Christian Schools — Knowledge That Transcends Time</title>
+    <link rel="icon" type="image/png" href="logo.png" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --crimson: #b81c1c;
+        --crimson-dark: #8b0000;
+        --crimson-light: #d42b2b;
+        --gold: #c49a2a;
+        --gold-light: #d4aa40;
+        --gold-pale: #f5e6c0;
+        --cream: #fdf8f0;
+        --dark: #1a0a0a;
+        --white: #ffffff;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Montserrat", sans-serif;
+        background: var(--cream);
+        color: var(--dark);
+        overflow-x: hidden;
+      }
+
+      /* ===== NAVBAR ===== */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        background: rgba(26, 10, 10, 0.96);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(196, 154, 42, 0.3);
+        padding: 0 5%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 72px;
+        transition: all 0.3s ease;
+      }
+
+      .nav-brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+      }
+
+      .nav-crest {
+        width: 44px;
+        height: 44px;
+      }
+
+      .nav-brand-text {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .nav-brand-text span:first-child {
+        font-family: "Playfair Display", serif;
+        font-size: 1.1rem;
+        font-weight: 900;
+        color: var(--gold-light);
+        letter-spacing: 0.05em;
+        line-height: 1;
+      }
+
+      .nav-brand-text span:last-child {
+        font-size: 0.55rem;
+        font-weight: 500;
+        color: rgba(255, 255, 255, 0.6);
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        margin-top: 2px;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 36px;
+        list-style: none;
+      }
+
+      .nav-links a {
+        color: rgba(255, 255, 255, 0.8);
+        text-decoration: none;
+        font-size: 0.72rem;
+        font-weight: 500;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        transition: color 0.3s;
+        position: relative;
+      }
+
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        bottom: -4px;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: var(--gold-light);
+        transform: scaleX(0);
+        transition: transform 0.3s;
+      }
+
+      .nav-links a:hover {
+        color: var(--gold-light);
+      }
+      .nav-links a:hover::after {
+        transform: scaleX(1);
+      }
+
+      .nav-cta {
+        background: var(--crimson);
+        color: white !important;
+        padding: 10px 24px;
+        border-radius: 2px;
+        font-weight: 600 !important;
+        transition: background 0.3s !important;
+      }
+
+      .nav-cta:hover {
+        background: var(--crimson-dark) !important;
+      }
+      .nav-cta::after {
+        display: none !important;
+      }
+
+      /* ===== HERO ===== */
+      .hero {
+        min-height: 100vh;
+        position: relative;
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+        background: var(--dark);
+      }
+
+      .hero-bg {
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(
+            ellipse at 70% 50%,
+            rgba(184, 28, 28, 0.15) 0%,
+            transparent 60%
+          ),
+          radial-gradient(
+            ellipse at 20% 80%,
+            rgba(196, 154, 42, 0.1) 0%,
+            transparent 50%
+          ),
+          linear-gradient(135deg, #1a0a0a 0%, #2d0e0e 50%, #1a0a0a 100%);
+      }
+
+      .hero-pattern {
+        position: absolute;
+        inset: 0;
+        background-image: repeating-linear-gradient(
+          45deg,
+          transparent,
+          transparent 30px,
+          rgba(196, 154, 42, 0.03) 30px,
+          rgba(196, 154, 42, 0.03) 31px
+        );
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 2;
+        padding: 0 8%;
+        max-width: 900px;
+        animation: heroFadeIn 1.2s ease forwards;
+      }
+
+      @keyframes heroFadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(40px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(196, 154, 42, 0.15);
+        border: 1px solid rgba(196, 154, 42, 0.4);
+        padding: 6px 16px;
+        border-radius: 2px;
+        margin-bottom: 28px;
+        animation: heroFadeIn 1.2s 0.2s ease both;
+      }
+
+      .hero-badge span {
+        font-size: 0.65rem;
+        font-weight: 600;
+        letter-spacing: 0.25em;
+        text-transform: uppercase;
+        color: var(--gold-light);
+      }
+
+      .hero-badge-dot {
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: var(--gold-light);
+        animation: pulse 2s infinite;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.3;
+        }
+      }
+
+      .hero h1 {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(3rem, 7vw, 6.5rem);
+        font-weight: 900;
+        color: var(--white);
+        line-height: 1;
+        letter-spacing: -0.02em;
+        margin-bottom: 8px;
+        animation: heroFadeIn 1.2s 0.3s ease both;
+      }
+
+      .hero h1 em {
+        font-style: italic;
+        color: var(--gold-light);
+        display: block;
+      }
+
+      .hero h1 .subtitle-inline {
+        font-size: clamp(1.2rem, 3vw, 2.2rem);
+        font-weight: 700;
+        color: rgba(255, 255, 255, 0.7);
+        display: block;
+        margin-top: 4px;
+      }
+
+      .hero-tagline {
+        font-family: "Cormorant Garamond", serif;
+        font-style: italic;
+        font-size: clamp(1rem, 2vw, 1.4rem);
+        color: rgba(255, 255, 255, 0.5);
+        margin-bottom: 48px;
+        letter-spacing: 0.05em;
+        animation: heroFadeIn 1.2s 0.5s ease both;
+      }
+
+      .hero-actions {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+        animation: heroFadeIn 1.2s 0.7s ease both;
+      }
+
+      .btn-primary {
+        background: var(--crimson);
+        color: white;
+        padding: 16px 40px;
+        text-decoration: none;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        border-radius: 2px;
+        transition: all 0.3s;
+        border: 2px solid var(--crimson);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .btn-primary::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: var(--crimson-dark);
+        transform: translateX(-100%);
+        transition: transform 0.3s;
+      }
+
+      .btn-primary:hover::before {
+        transform: translateX(0);
+      }
+      .btn-primary span {
+        position: relative;
+        z-index: 1;
+      }
+
+      .btn-outline {
+        background: transparent;
+        color: var(--gold-light);
+        padding: 16px 40px;
+        text-decoration: none;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        border-radius: 2px;
+        border: 2px solid rgba(196, 154, 42, 0.5);
+        transition: all 0.3s;
+      }
+
+      .btn-outline:hover {
+        background: rgba(196, 154, 42, 0.1);
+        border-color: var(--gold-light);
+      }
+
+      .hero-stats {
+        position: absolute;
+        right: 8%;
+        bottom: 15%;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        animation: heroFadeIn 1.2s 0.9s ease both;
+      }
+
+      .stat-item {
+        text-align: right;
+        padding-left: 20px;
+        border-right: 2px solid var(--gold-light);
+      }
+
+      .stat-num {
+        font-family: "Playfair Display", serif;
+        font-size: 2.2rem;
+        font-weight: 900;
+        color: var(--gold-light);
+        line-height: 1;
+      }
+
+      .stat-label {
+        font-size: 0.6rem;
+        font-weight: 500;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.4);
+        margin-top: 4px;
+      }
+
+      .hero-scroll {
+        position: absolute;
+        bottom: 40px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        animation: heroFadeIn 1.2s 1.2s ease both;
+      }
+
+      .hero-scroll span {
+        font-size: 0.6rem;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.3);
+      }
+
+      .scroll-line {
+        width: 1px;
+        height: 60px;
+        background: linear-gradient(
+          to bottom,
+          rgba(196, 154, 42, 0.8),
+          transparent
+        );
+        animation: scrollPulse 2s infinite;
+      }
+
+      @keyframes scrollPulse {
+        0%,
+        100% {
+          opacity: 0.5;
+          transform: scaleY(1);
+        }
+        50% {
+          opacity: 1;
+          transform: scaleY(1.2);
+        }
+      }
+
+      /* ===== MARQUEE ===== */
+      .marquee-strip {
+        background: var(--crimson);
+        padding: 14px 0;
+        overflow: hidden;
+        white-space: nowrap;
+      }
+
+      .marquee-inner {
+        display: inline-block;
+        animation: marquee 25s linear infinite;
+      }
+
+      .marquee-inner span {
+        font-size: 0.7rem;
+        font-weight: 600;
+        letter-spacing: 0.25em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.9);
+        padding: 0 48px;
+      }
+
+      .marquee-inner span::before {
+        content: "✦";
+        margin-right: 48px;
+        color: var(--gold-light);
+      }
+
+      @keyframes marquee {
+        from {
+          transform: translateX(0);
+        }
+        to {
+          transform: translateX(-50%);
+        }
+      }
+
+      /* ===== SECTIONS ===== */
+      section {
+        padding: 100px 8%;
+      }
+
+      .section-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 16px;
+      }
+
+      .section-label::before {
+        content: "";
+        display: block;
+        width: 30px;
+        height: 2px;
+        background: var(--crimson);
+      }
+
+      .section-label span {
+        font-size: 0.65rem;
+        font-weight: 700;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: var(--crimson);
+      }
+
+      .section-title {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(2rem, 4vw, 3.2rem);
+        font-weight: 900;
+        color: var(--dark);
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+      }
+
+      .section-title em {
+        font-style: italic;
+        color: var(--crimson);
+      }
+
+      /* ===== ABOUT ===== */
+      .about {
+        background: var(--white);
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 80px;
+        align-items: center;
+      }
+
+      .about-text p {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.2rem;
+        color: rgba(26, 10, 10, 0.7);
+        line-height: 1.8;
+        margin-top: 24px;
+        margin-bottom: 16px;
+      }
+
+      .about-highlight {
+        background: var(--crimson);
+        color: white;
+        padding: 32px;
+        margin-top: 32px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .about-highlight::before {
+        content: '"';
+        font-family: "Playfair Display", serif;
+        font-size: 8rem;
+        color: rgba(255, 255, 255, 0.1);
+        position: absolute;
+        top: -20px;
+        left: 16px;
+        line-height: 1;
+      }
+
+      .about-highlight p {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.3rem;
+        font-style: italic;
+        line-height: 1.6;
+        position: relative;
+        z-index: 1;
+        margin: 0 !important;
+        color: white !important;
+      }
+
+      .about-image-wrap {
+        position: relative;
+      }
+
+      .about-img-card {
+        background: linear-gradient(
+          135deg,
+          var(--crimson-dark) 0%,
+          var(--crimson) 100%
+        );
+        aspect-ratio: 4/5;
+        border-radius: 4px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .about-img-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: repeating-linear-gradient(
+          -45deg,
+          transparent,
+          transparent 20px,
+          rgba(255, 255, 255, 0.03) 20px,
+          rgba(255, 255, 255, 0.03) 21px
+        );
+      }
+
+      .crest-large {
+        width: 180px;
+        opacity: 0.9;
+        position: relative;
+        z-index: 1;
+      }
+
+      .about-img-badge {
+        position: absolute;
+        bottom: -20px;
+        right: -20px;
+        background: var(--gold);
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        border: 4px solid white;
+      }
+
+      .about-img-badge span:first-child {
+        font-family: "Playfair Display", serif;
+        font-size: 1.6rem;
+        font-weight: 900;
+        color: var(--dark);
+        line-height: 1;
+      }
+
+      .about-img-badge span:last-child {
+        font-size: 0.5rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--dark);
+        text-align: center;
+      }
+
+      /* ===== PROGRAMS ===== */
+      .programs {
+        background: var(--cream);
+      }
+
+      .programs-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        margin-bottom: 60px;
+      }
+
+      .programs-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2px;
+      }
+
+      .program-card {
+        background: var(--white);
+        padding: 48px 36px;
+        position: relative;
+        overflow: hidden;
+        transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        cursor: pointer;
+      }
+
+      .program-card::before {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 3px;
+        background: var(--crimson);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.4s;
+      }
+
+      .program-card:hover::before {
+        transform: scaleX(1);
+      }
+
+      .program-card:hover {
+        background: var(--dark);
+        transform: translateY(-4px);
+        z-index: 1;
+      }
+
+      .program-card:hover .prog-icon-wrap {
+        background: rgba(184, 28, 28, 0.3);
+      }
+      .program-card:hover .prog-num {
+        color: rgba(255, 255, 255, 0.15);
+      }
+      .program-card:hover h3 {
+        color: white;
+      }
+      .program-card:hover p {
+        color: rgba(255, 255, 255, 0.6);
+      }
+      .program-card:hover .prog-link {
+        color: var(--gold-light);
+      }
+
+      .prog-num {
+        font-family: "Playfair Display", serif;
+        font-size: 4rem;
+        font-weight: 900;
+        color: rgba(26, 10, 10, 0.06);
+        position: absolute;
+        top: 20px;
+        right: 24px;
+        line-height: 1;
+        transition: color 0.4s;
+      }
+
+      .prog-icon-wrap {
+        width: 56px;
+        height: 56px;
+        background: rgba(184, 28, 28, 0.08);
+        border-radius: 4px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 24px;
+        transition: background 0.4s;
+        font-size: 1.5rem;
+      }
+
+      .program-card h3 {
+        font-family: "Playfair Display", serif;
+        font-size: 1.35rem;
+        font-weight: 700;
+        color: var(--dark);
+        margin-bottom: 12px;
+        transition: color 0.4s;
+      }
+
+      .program-card p {
+        font-size: 0.85rem;
+        line-height: 1.7;
+        color: rgba(26, 10, 10, 0.6);
+        margin-bottom: 24px;
+        transition: color 0.4s;
+      }
+
+      .prog-link {
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--crimson);
+        text-decoration: none;
+        transition: color 0.4s;
+      }
+
+      /* ===== VALUES ===== */
+      .values {
+        background: var(--dark);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .values::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: repeating-linear-gradient(
+          90deg,
+          transparent,
+          transparent 60px,
+          rgba(196, 154, 42, 0.03) 60px,
+          rgba(196, 154, 42, 0.03) 61px
+        );
+      }
+
+      .values .section-title {
+        color: white;
+      }
+      .values .section-label span {
+        color: var(--gold-light);
+      }
+      .values .section-label::before {
+        background: var(--gold-light);
+      }
+
+      .values-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 40px;
+        margin-top: 60px;
+      }
+
+      .value-card {
+        padding: 32px 24px;
+        border: 1px solid rgba(196, 154, 42, 0.15);
+        position: relative;
+        transition: all 0.3s;
+      }
+
+      .value-card:hover {
+        border-color: rgba(196, 154, 42, 0.4);
+        background: rgba(196, 154, 42, 0.05);
+      }
+
+      .value-icon {
+        font-size: 2rem;
+        margin-bottom: 16px;
+      }
+
+      .value-card h3 {
+        font-family: "Playfair Display", serif;
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: var(--gold-light);
+        margin-bottom: 10px;
+      }
+
+      .value-card p {
+        font-size: 0.82rem;
+        line-height: 1.7;
+        color: rgba(255, 255, 255, 0.5);
+      }
+
+      /* ===== ADMISSIONS ===== */
+      .admissions {
+        background: var(--crimson);
+        position: relative;
+        overflow: hidden;
+        text-align: center;
+      }
+
+      .admissions::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          ellipse at 50% -20%,
+          rgba(255, 255, 255, 0.08) 0%,
+          transparent 60%
+        );
+      }
+
+      .admissions .section-label {
+        justify-content: center;
+      }
+      .admissions .section-label::before {
+        background: rgba(255, 255, 255, 0.5);
+      }
+      .admissions .section-label span {
+        color: rgba(255, 255, 255, 0.8);
+      }
+      .admissions .section-title {
+        color: white;
+      }
+
+      .admissions-steps {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 40px;
+        margin: 60px 0;
+        position: relative;
+      }
+
+      .admissions-steps::before {
+        content: "";
+        position: absolute;
+        top: 28px;
+        left: 12%;
+        right: 12%;
+        height: 1px;
+        background: rgba(255, 255, 255, 0.2);
+        z-index: 0;
+      }
+
+      .step {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+        position: relative;
+        z-index: 1;
+      }
+
+      .step-num {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        background: white;
+        color: var(--crimson);
+        font-family: "Playfair Display", serif;
+        font-size: 1.3rem;
+        font-weight: 900;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 3px solid rgba(255, 255, 255, 0.3);
+      }
+
+      .step h4 {
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        color: white;
+        text-transform: uppercase;
+      }
+
+      .step p {
+        font-size: 0.8rem;
+        color: rgba(255, 255, 255, 0.7);
+        line-height: 1.6;
+        text-align: center;
+      }
+
+      .admissions .btn-primary {
+        background: white;
+        color: var(--crimson);
+        border-color: white;
+        font-size: 0.75rem;
+        padding: 18px 48px;
+      }
+
+      .admissions .btn-primary:hover::before {
+        background: var(--gold-pale);
+      }
+
+      /* ===== NEWS ===== */
+      .news {
+        background: var(--white);
+      }
+
+      .news-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr;
+        gap: 24px;
+        margin-top: 56px;
+      }
+
+      .news-card {
+        border: 1px solid rgba(26, 10, 10, 0.08);
+        overflow: hidden;
+        transition: all 0.3s;
+        cursor: pointer;
+        text-decoration: none;
+        color: inherit;
+        display: block;
+      }
+
+      .news-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 20px 40px rgba(26, 10, 10, 0.1);
+      }
+
+      .news-img {
+        aspect-ratio: 16/9;
+        background: linear-gradient(
+          135deg,
+          var(--crimson-dark),
+          var(--crimson)
+        );
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2.5rem;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .news-card:nth-child(1) .news-img {
+        aspect-ratio: 16/8;
+      }
+
+      .news-img::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: repeating-linear-gradient(
+          45deg,
+          transparent,
+          transparent 15px,
+          rgba(255, 255, 255, 0.03) 15px,
+          rgba(255, 255, 255, 0.03) 16px
+        );
+      }
+
+      .news-body {
+        padding: 24px;
+      }
+
+      .news-tag {
+        font-size: 0.6rem;
+        font-weight: 700;
+        letter-spacing: 0.25em;
+        text-transform: uppercase;
+        color: var(--crimson);
+        margin-bottom: 8px;
+      }
+
+      .news-card h3 {
+        font-family: "Playfair Display", serif;
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: var(--dark);
+        line-height: 1.3;
+        margin-bottom: 8px;
+      }
+
+      .news-card:nth-child(1) h3 {
+        font-size: 1.5rem;
+      }
+
+      .news-card p {
+        font-size: 0.82rem;
+        color: rgba(26, 10, 10, 0.6);
+        line-height: 1.6;
+        margin-bottom: 16px;
+      }
+
+      .news-date {
+        font-size: 0.68rem;
+        color: rgba(26, 10, 10, 0.4);
+        letter-spacing: 0.05em;
+      }
+
+      /* ===== TESTIMONIALS ===== */
+      .testimonials {
+        background: var(--cream);
+        text-align: center;
+      }
+
+      .testimonials-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 32px;
+        margin-top: 60px;
+      }
+
+      .testimonial-card {
+        background: white;
+        padding: 40px 32px;
+        border-bottom: 3px solid transparent;
+        transition: border-color 0.3s;
+        text-align: left;
+        position: relative;
+      }
+
+      .testimonial-card:hover {
+        border-bottom-color: var(--crimson);
+      }
+
+      .testimonial-quote {
+        font-family: "Playfair Display", serif;
+        font-size: 3rem;
+        color: var(--crimson);
+        line-height: 1;
+        margin-bottom: 16px;
+      }
+
+      .testimonial-card p {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.1rem;
+        font-style: italic;
+        line-height: 1.7;
+        color: rgba(26, 10, 10, 0.75);
+        margin-bottom: 24px;
+      }
+
+      .testimonial-author {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .author-avatar {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: var(--crimson);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: 700;
+        font-size: 0.85rem;
+      }
+
+      .author-info strong {
+        display: block;
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: var(--dark);
+      }
+
+      .author-info span {
+        font-size: 0.72rem;
+        color: rgba(26, 10, 10, 0.5);
+      }
+
+      .stars {
+        color: var(--gold);
+        font-size: 0.85rem;
+        margin-bottom: 16px;
+      }
+
+      /* ===== CTA ===== */
+      .cta-banner {
+        background: linear-gradient(135deg, var(--dark) 0%, #2d0e0e 100%);
+        padding: 80px 8%;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        gap: 40px;
+      }
+
+      .cta-banner h2 {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(1.8rem, 3vw, 2.8rem);
+        font-weight: 900;
+        color: white;
+        line-height: 1.2;
+      }
+
+      .cta-banner h2 em {
+        font-style: italic;
+        color: var(--gold-light);
+      }
+
+      .cta-banner p {
+        font-size: 0.9rem;
+        color: rgba(255, 255, 255, 0.5);
+        margin-top: 12px;
+      }
+
+      /* ===== FOOTER ===== */
+      footer {
+        background: #0d0505;
+        padding: 80px 8% 40px;
+        border-top: 1px solid rgba(196, 154, 42, 0.15);
+      }
+
+      .footer-top {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1fr;
+        gap: 60px;
+        padding-bottom: 60px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        margin-bottom: 40px;
+      }
+
+      .footer-brand h2 {
+        font-family: "Playfair Display", serif;
+        font-size: 1.6rem;
+        font-weight: 900;
+        color: var(--gold-light);
+        margin-bottom: 4px;
+      }
+
+      .footer-brand .tagline {
+        font-family: "Cormorant Garamond", serif;
+        font-style: italic;
+        font-size: 0.85rem;
+        color: rgba(255, 255, 255, 0.4);
+        margin-bottom: 20px;
+      }
+
+      .footer-brand p {
+        font-size: 0.82rem;
+        line-height: 1.7;
+        color: rgba(255, 255, 255, 0.4);
+        margin-bottom: 24px;
+      }
+
+      .footer-social {
+        display: flex;
+        gap: 10px;
+      }
+
+      .social-btn {
+        width: 36px;
+        height: 36px;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: rgba(255, 255, 255, 0.5);
+        font-size: 0.75rem;
+        text-decoration: none;
+        transition: all 0.3s;
+        border-radius: 2px;
+      }
+
+      .social-btn:hover {
+        background: var(--crimson);
+        border-color: var(--crimson);
+        color: white;
+      }
+
+      .footer-col h4 {
+        font-size: 0.65rem;
+        font-weight: 700;
+        letter-spacing: 0.25em;
+        text-transform: uppercase;
+        color: var(--gold-light);
+        margin-bottom: 20px;
+      }
+
+      .footer-col ul {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .footer-col ul a {
+        font-size: 0.82rem;
+        color: rgba(255, 255, 255, 0.4);
+        text-decoration: none;
+        transition: color 0.3s;
+      }
+
+      .footer-col ul a:hover {
+        color: white;
+      }
+
+      .footer-bottom {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .footer-bottom p {
+        font-size: 0.72rem;
+        color: rgba(255, 255, 255, 0.25);
+      }
+
+      .footer-bottom span {
+        color: var(--crimson);
+      }
+
+      .est-badge {
+        font-family: "Playfair Display", serif;
+        font-size: 0.72rem;
+        color: rgba(255, 255, 255, 0.25);
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+      }
+
+      /* ===== SCROLL ANIMATIONS ===== */
+      .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition:
+          opacity 0.7s ease,
+          transform 0.7s ease;
+      }
+
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* ===== SVG CREST ===== */
+      .crest-svg {
+        width: 100%;
+        height: 100%;
+      }
+
+      /* ===== HAMBURGER BUTTON ===== */
+      .hamburger {
+        display: none;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 5px;
+        width: 44px;
+        height: 44px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(196, 154, 42, 0.25);
+        border-radius: 4px;
+        cursor: pointer;
+        padding: 0;
+        transition:
+          background 0.3s,
+          border-color 0.3s;
+        flex-shrink: 0;
+      }
+
+      .hamburger:hover {
+        background: rgba(184, 28, 28, 0.2);
+        border-color: rgba(196, 154, 42, 0.5);
+      }
+
+      .ham-line {
+        display: block;
+        width: 20px;
+        height: 2px;
+        background: var(--gold-light);
+        border-radius: 2px;
+        transition: all 0.35s cubic-bezier(0.23, 1, 0.32, 1);
+        transform-origin: center;
+      }
+
+      /* Hamburger open state → X */
+      .hamburger.open .ham-line:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+      }
+      .hamburger.open .ham-line:nth-child(2) {
+        opacity: 0;
+        transform: scaleX(0);
+      }
+      .hamburger.open .ham-line:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+      }
+
+      /* ===== MOBILE OVERLAY ===== */
+      .mobile-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.6);
+        backdrop-filter: blur(4px);
+        z-index: 199;
+        opacity: 0;
+        transition: opacity 0.35s ease;
+      }
+
+      .mobile-overlay.visible {
+        opacity: 1;
+      }
+
+      /* ===== MOBILE DRAWER ===== */
+      .mobile-drawer {
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: min(340px, 88vw);
+        background: #0d0505;
+        border-left: 1px solid rgba(196, 154, 42, 0.2);
+        z-index: 200;
+        display: flex;
+        flex-direction: column;
+        transform: translateX(100%);
+        transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        overflow-y: auto;
+      }
+
+      .mobile-drawer.open {
+        transform: translateX(0);
+      }
+
+      .drawer-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 20px 24px;
+        border-bottom: 1px solid rgba(196, 154, 42, 0.12);
+        flex-shrink: 0;
+      }
+
+      .drawer-brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .drawer-brand-name {
+        font-family: "Playfair Display", serif;
+        font-size: 0.9rem;
+        font-weight: 900;
+        color: var(--gold-light);
+        line-height: 1.2;
+      }
+
+      .drawer-brand-sub {
+        font-size: 0.55rem;
+        font-weight: 500;
+        color: rgba(255, 255, 255, 0.4);
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        margin-top: 2px;
+      }
+
+      .drawer-close {
+        width: 36px;
+        height: 36px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+        color: rgba(255, 255, 255, 0.6);
+        font-size: 0.85rem;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s;
+        flex-shrink: 0;
+      }
+
+      .drawer-close:hover {
+        background: var(--crimson);
+        border-color: var(--crimson);
+        color: white;
+      }
+
+      .drawer-nav {
+        flex: 1;
+        padding: 12px 0;
+      }
+
+      .drawer-link {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 18px 24px;
+        text-decoration: none;
+        color: rgba(255, 255, 255, 0.75);
+        font-size: 0.85rem;
+        font-weight: 500;
+        letter-spacing: 0.05em;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+        transition: all 0.25s;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .drawer-link::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 3px;
+        background: var(--crimson);
+        transform: scaleY(0);
+        transition: transform 0.25s;
+      }
+
+      .drawer-link:hover {
+        background: rgba(184, 28, 28, 0.08);
+        color: white;
+        padding-left: 30px;
+      }
+
+      .drawer-link:hover::before {
+        transform: scaleY(1);
+      }
+
+      .drawer-link-icon {
+        font-size: 1.1rem;
+        width: 28px;
+        flex-shrink: 0;
+        text-align: center;
+      }
+
+      .drawer-link span:nth-child(2) {
+        flex: 1;
+      }
+
+      .drawer-arrow {
+        color: rgba(255, 255, 255, 0.25);
+        font-size: 1.1rem;
+        transition:
+          color 0.25s,
+          transform 0.25s;
+      }
+
+      .drawer-link:hover .drawer-arrow {
+        color: var(--gold-light);
+        transform: translateX(4px);
+      }
+
+      .drawer-footer {
+        padding: 24px;
+        border-top: 1px solid rgba(196, 154, 42, 0.12);
+        flex-shrink: 0;
+      }
+
+      .drawer-cta {
+        display: block;
+        width: 100%;
+        background: var(--crimson);
+        color: white;
+        text-align: center;
+        text-decoration: none;
+        padding: 15px 24px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        border-radius: 3px;
+        margin-bottom: 16px;
+        transition: background 0.3s;
+      }
+
+      .drawer-cta:hover {
+        background: var(--crimson-dark);
+      }
+
+      .drawer-tagline {
+        font-family: "Cormorant Garamond", serif;
+        font-style: italic;
+        font-size: 0.82rem;
+        color: rgba(255, 255, 255, 0.25);
+        text-align: center;
+        letter-spacing: 0.05em;
+      }
+
+      /* Prevent body scroll when drawer open */
+      body.drawer-open {
+        overflow: hidden;
+      }
+
+      /* ===== RESPONSIVE ===== */
+      @media (max-width: 768px) {
+        .hamburger {
+          display: flex;
+        }
+        nav .nav-links {
+          display: none;
+        }
+        .hero h1 {
+          font-size: 2.8rem;
+        }
+        .hero-stats {
+          display: none;
+        }
+        .about {
+          grid-template-columns: 1fr;
+        }
+        .programs-grid {
+          grid-template-columns: 1fr;
+        }
+        .values-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .admissions-steps {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .admissions-steps::before {
+          display: none;
+        }
+        .news-grid {
+          grid-template-columns: 1fr;
+        }
+        .testimonials-grid {
+          grid-template-columns: 1fr;
+        }
+        .cta-banner {
+          grid-template-columns: 1fr;
+          text-align: center;
+        }
+        .footer-top {
+          grid-template-columns: 1fr 1fr;
+          gap: 40px;
+        }
+        section {
+          padding: 60px 5%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAV -->
+    <nav>
+      <a href="#" class="nav-brand">
+        <svg
+          class="nav-crest"
+          viewBox="0 0 100 100"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path d="M10 10 H90 V75 Q50 100 10 75 Z" fill="#B81C1C" />
+          <path
+            d="M10 10 H90 V75 Q50 100 10 75 Z"
+            fill="none"
+            stroke="#C49A2A"
+            stroke-width="3"
+          />
+          <line
+            x1="50"
+            y1="10"
+            x2="50"
+            y2="85"
+            stroke="#C49A2A"
+            stroke-width="1.5"
+          />
+          <line
+            x1="10"
+            y1="48"
+            x2="90"
+            y2="48"
+            stroke="#C49A2A"
+            stroke-width="1.5"
+          />
+          <text
+            x="27"
+            y="35"
+            font-family="serif"
+            font-size="18"
+            fill="#C49A2A"
+            text-anchor="middle"
+          >
+            ✦
+          </text>
+          <text
+            x="72"
+            y="35"
+            font-family="serif"
+            font-size="12"
+            fill="#C49A2A"
+            text-anchor="middle"
+          >
+            🔦
+          </text>
+          <text
+            x="27"
+            y="68"
+            font-family="serif"
+            font-size="12"
+            fill="#C49A2A"
+            text-anchor="middle"
+          >
+            📚
+          </text>
+          <text
+            x="72"
+            y="66"
+            font-family="serif"
+            font-size="11"
+            fill="#C49A2A"
+            font-weight="bold"
+            text-anchor="middle"
+          >
+            JCS
+          </text>
+        </svg>
+        <div class="nav-brand-text">
+          <span>Ja'el Christian Schools</span>
+          <span>Est. 2018 · Calabar</span>
+        </div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#programs">Programs</a></li>
+        <li><a href="#admissions">Admissions</a></li>
+        <li><a href="#news">News</a></li>
+        <li><a href="#contact" class="nav-cta">Contact Us</a></li>
+      </ul>
+
+      <!-- Hamburger Button -->
+      <button
+        class="hamburger"
+        id="hamburger"
+        aria-label="Open menu"
+        aria-expanded="false"
+      >
+        <span class="ham-line"></span>
+        <span class="ham-line"></span>
+        <span class="ham-line"></span>
+      </button>
+    </nav>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+    <div class="mobile-drawer" id="mobileDrawer">
+      <div class="drawer-header">
+        <div class="drawer-brand">
+          <svg
+            width="36"
+            height="36"
+            viewBox="0 0 100 100"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path d="M10 10 H90 V75 Q50 100 10 75 Z" fill="#B81C1C" />
+            <path
+              d="M10 10 H90 V75 Q50 100 10 75 Z"
+              fill="none"
+              stroke="#C49A2A"
+              stroke-width="3"
+            />
+            <line
+              x1="50"
+              y1="10"
+              x2="50"
+              y2="85"
+              stroke="#C49A2A"
+              stroke-width="1.5"
+            />
+            <line
+              x1="10"
+              y1="48"
+              x2="90"
+              y2="48"
+              stroke="#C49A2A"
+              stroke-width="1.5"
+            />
+            <text
+              x="27"
+              y="35"
+              font-family="serif"
+              font-size="18"
+              fill="#C49A2A"
+              text-anchor="middle"
+            >
+              ✦
+            </text>
+            <text
+              x="72"
+              y="35"
+              font-family="serif"
+              font-size="12"
+              fill="#C49A2A"
+              text-anchor="middle"
+            >
+              🔦
+            </text>
+            <text
+              x="27"
+              y="68"
+              font-family="serif"
+              font-size="12"
+              fill="#C49A2A"
+              text-anchor="middle"
+            >
+              📚
+            </text>
+            <text
+              x="72"
+              y="66"
+              font-family="serif"
+              font-size="11"
+              fill="#C49A2A"
+              font-weight="bold"
+              text-anchor="middle"
+            >
+              JCS
+            </text>
+          </svg>
+          <div>
+            <div class="drawer-brand-name">Ja'el Christian Schools</div>
+            <div class="drawer-brand-sub">Est. 2018 · Calabar</div>
+          </div>
+        </div>
+        <button class="drawer-close" id="drawerClose" aria-label="Close menu">
+          ✕
+        </button>
+      </div>
+
+      <nav class="drawer-nav">
+        <a href="#about" class="drawer-link">
+          <span class="drawer-link-icon">📖</span>
+          <span>About Us</span>
+          <span class="drawer-arrow">›</span>
+        </a>
+        <a href="#programs" class="drawer-link">
+          <span class="drawer-link-icon">🏫</span>
+          <span>Programs</span>
+          <span class="drawer-arrow">›</span>
+        </a>
+        <a href="#admissions" class="drawer-link">
+          <span class="drawer-link-icon">🎓</span>
+          <span>Admissions</span>
+          <span class="drawer-arrow">›</span>
+        </a>
+        <a href="#news" class="drawer-link">
+          <span class="drawer-link-icon">📰</span>
+          <span>News & Events</span>
+          <span class="drawer-arrow">›</span>
+        </a>
+        <a href="#contact" class="drawer-link">
+          <span class="drawer-link-icon">📞</span>
+          <span>Contact Us</span>
+          <span class="drawer-arrow">›</span>
+        </a>
+      </nav>
+
+      <div class="drawer-footer">
+        <a href="#admissions" class="drawer-cta">Apply for Admission</a>
+        <p class="drawer-tagline">...knowledge that transcends time.</p>
+      </div>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-pattern"></div>
+      <div class="hero-content">
+        <div class="hero-badge">
+          <div class="hero-badge-dot"></div>
+          <span>Now Enrolling · 2025/2026 Academic Year</span>
+        </div>
+        <h1>
+          <em>Ja'el</em>
+          <span class="subtitle-inline">Christian Schools</span>
+        </h1>
+        <p class="hero-tagline">...knowledge that transcends time.</p>
+        <div class="hero-actions">
+          <a href="#admissions" class="btn-primary"><span>Apply Now</span></a>
+          <a href="#about" class="btn-outline">Discover More</a>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-num">500+</div>
+          <div class="stat-label">Students Enrolled</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">40+</div>
+          <div class="stat-label">Dedicated Staff</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">2018</div>
+          <div class="stat-label">Year Founded</div>
+        </div>
+      </div>
+      <div class="hero-scroll">
+        <div class="scroll-line"></div>
+        <span>Scroll</span>
+      </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee-strip">
+      <div class="marquee-inner">
+        <span>Excellence in Education</span>
+        <span>Faith-Based Learning</span>
+        <span>Character Formation</span>
+        <span>Academic Distinction</span>
+        <span>Knowledge That Transcends Time</span>
+        <span>Nurturing Future Leaders</span>
+        <span>Rooted in Faith</span>
+        <span>Excellence in Education</span>
+        <span>Faith-Based Learning</span>
+        <span>Character Formation</span>
+        <span>Academic Distinction</span>
+        <span>Knowledge That Transcends Time</span>
+        <span>Nurturing Future Leaders</span>
+        <span>Rooted in Faith</span>
+      </div>
+    </div>
+
+    <!-- ABOUT -->
+    <section class="about" id="about">
+      <div class="about-text reveal">
+        <div class="section-label"><span>Who We Are</span></div>
+        <h2 class="section-title">
+          Shaping Minds.<br /><em>Transforming Lives.</em>
+        </h2>
+        <p>
+          Ja'el Christian Schools is a premier faith-based institution dedicated
+          to nurturing the whole child — academically, spiritually, and morally.
+          Since our founding in 2018, we have been committed to providing an
+          exceptional educational experience grounded in Christian values.
+        </p>
+        <p>
+          Our holistic approach combines rigorous academics with character
+          development, equipping students to excel in every sphere of life and
+          to become positive forces in their communities and the world.
+        </p>
+        <div class="about-highlight">
+          <p>
+            "We don't just educate students — we shape the leaders, innovators,
+            and servants of tomorrow."
+          </p>
+        </div>
+      </div>
+      <div class="about-image-wrap reveal">
+        <div class="about-img-card">
+          <div class="crest-large">
+            <svg
+              viewBox="0 0 200 220"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M20 15 H180 V160 Q100 220 20 160 Z"
+                fill="rgba(255,255,255,0.05)"
+                stroke="rgba(196,154,42,0.6)"
+                stroke-width="3"
+              />
+              <line
+                x1="100"
+                y1="15"
+                x2="100"
+                y2="188"
+                stroke="rgba(196,154,42,0.4)"
+                stroke-width="1.5"
+              />
+              <line
+                x1="20"
+                y1="95"
+                x2="180"
+                y2="95"
+                stroke="rgba(196,154,42,0.4)"
+                stroke-width="1.5"
+              />
+              <text
+                x="60"
+                y="72"
+                font-family="serif"
+                font-size="32"
+                fill="rgba(196,154,42,0.8)"
+                text-anchor="middle"
+              >
+                ✦
+              </text>
+              <text
+                x="140"
+                y="70"
+                font-family="serif"
+                font-size="26"
+                fill="rgba(196,154,42,0.8)"
+                text-anchor="middle"
+              >
+                ✒
+              </text>
+              <text
+                x="60"
+                y="150"
+                font-family="serif"
+                font-size="24"
+                fill="rgba(196,154,42,0.8)"
+                text-anchor="middle"
+              >
+                📚
+              </text>
+              <text
+                x="140"
+                y="148"
+                font-family="serif"
+                font-size="20"
+                fill="rgba(196,154,42,0.8)"
+                font-weight="bold"
+                text-anchor="middle"
+              >
+                JCS
+              </text>
+            </svg>
+          </div>
+        </div>
+        <div class="about-img-badge">
+          <span>Est.</span>
+          <span>2018</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROGRAMS -->
+    <section class="programs" id="programs">
+      <div class="programs-header reveal">
+        <div>
+          <div class="section-label"><span>Academics</span></div>
+          <h2 class="section-title">Our <em>Programs</em></h2>
+        </div>
+        <a
+          href="#"
+          class="btn-outline"
+          style="border-color: rgba(184, 28, 28, 0.3); color: var(--crimson)"
+          >View All Programs</a
+        >
+      </div>
+      <div class="programs-grid">
+        <div class="program-card reveal">
+          <div class="prog-num">01</div>
+          <div class="prog-icon-wrap">📖</div>
+          <h3>Early Years Foundation</h3>
+          <p>
+            A nurturing environment for our youngest learners, building strong
+            literacy, numeracy, and social foundations through play-based and
+            structured learning.
+          </p>
+          <a href="#" class="prog-link">Learn More →</a>
+        </div>
+        <div class="program-card reveal">
+          <div class="prog-num">02</div>
+          <div class="prog-icon-wrap">🏫</div>
+          <h3>Primary School</h3>
+          <p>
+            A comprehensive curriculum spanning core subjects alongside arts,
+            physical education, and Christian Religious Studies to foster
+            well-rounded development.
+          </p>
+          <a href="#" class="prog-link">Learn More →</a>
+        </div>
+        <div class="program-card reveal">
+          <div class="prog-num">03</div>
+          <div class="prog-icon-wrap">🎓</div>
+          <h3>Junior Secondary</h3>
+          <p>
+            Preparing students for senior secondary with a rigorous academic
+            program, competitive sports, and co-curricular activities that build
+            leadership.
+          </p>
+          <a href="#" class="prog-link">Learn More →</a>
+        </div>
+        <div class="program-card reveal">
+          <div class="prog-num">04</div>
+          <div class="prog-icon-wrap">⚗️</div>
+          <h3>STEM Excellence</h3>
+          <p>
+            Dedicated science, technology, engineering, and mathematics program
+            equipping students with 21st-century skills for a rapidly evolving
+            world.
+          </p>
+          <a href="#" class="prog-link">Learn More →</a>
+        </div>
+        <div class="program-card reveal">
+          <div class="prog-num">05</div>
+          <div class="prog-icon-wrap">🎨</div>
+          <h3>Arts & Culture</h3>
+          <p>
+            Cultivating creativity through visual arts, music, drama, and
+            cultural programs that celebrate both Nigerian heritage and global
+            perspectives.
+          </p>
+          <a href="#" class="prog-link">Learn More →</a>
+        </div>
+        <div class="program-card reveal">
+          <div class="prog-num">06</div>
+          <div class="prog-icon-wrap">✝️</div>
+          <h3>Christian Studies</h3>
+          <p>
+            Scripture-based character formation and spiritual development
+            program woven through all academic levels, forming the moral
+            foundation of our school.
+          </p>
+          <a href="#" class="prog-link">Learn More →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- VALUES -->
+    <section class="values">
+      <div style="text-align: center; margin-bottom: 0">
+        <div
+          class="section-label"
+          style="justify-content: center; margin-bottom: 12px"
+        >
+          <span>What We Stand For</span>
+        </div>
+        <h2 class="section-title reveal" style="color: white">
+          Our Core <em style="color: var(--gold-light)">Values</em>
+        </h2>
+      </div>
+      <div class="values-grid">
+        <div class="value-card reveal">
+          <div class="value-icon">✝️</div>
+          <h3>Faith</h3>
+          <p>
+            Every aspect of our school life is rooted in a vibrant Christian
+            faith, cultivating a personal relationship with God in each student.
+          </p>
+        </div>
+        <div class="value-card reveal">
+          <div class="value-icon">📚</div>
+          <h3>Excellence</h3>
+          <p>
+            We pursue academic and personal excellence in everything we do,
+            setting high standards and providing the support to meet them.
+          </p>
+        </div>
+        <div class="value-card reveal">
+          <div class="value-icon">🤝</div>
+          <h3>Integrity</h3>
+          <p>
+            Honesty, transparency, and moral uprightness are non-negotiable
+            pillars that define the character of every Ja'el student.
+          </p>
+        </div>
+        <div class="value-card reveal">
+          <div class="value-icon">🌍</div>
+          <h3>Service</h3>
+          <p>
+            We raise servant leaders who are committed to making a meaningful
+            positive impact on their communities and beyond.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADMISSIONS -->
+    <section class="admissions" id="admissions">
+      <div class="section-label"><span>Join Our Family</span></div>
+      <h2 class="section-title reveal">
+        Begin Your <em style="color: var(--gold-light)">Journey</em> With Us
+      </h2>
+      <p
+        style="
+          color: rgba(255, 255, 255, 0.7);
+          margin-top: 12px;
+          font-size: 0.95rem;
+          font-family: &quot;Cormorant Garamond&quot;, serif;
+          font-style: italic;
+        "
+        class="reveal"
+      >
+        Four simple steps to becoming part of the Ja'el family
+      </p>
+      <div class="admissions-steps">
+        <div class="step reveal">
+          <div class="step-num">1</div>
+          <h4>Submit Inquiry</h4>
+          <p>
+            Complete our online enquiry form or visit the school office to
+            express your interest.
+          </p>
+        </div>
+        <div class="step reveal">
+          <div class="step-num">2</div>
+          <h4>Collect Forms</h4>
+          <p>
+            Obtain and complete the official application and admission forms
+            from our admissions office.
+          </p>
+        </div>
+        <div class="step reveal">
+          <div class="step-num">3</div>
+          <h4>Assessment</h4>
+          <p>
+            Your child participates in a brief assessment and interview to help
+            us best support their learning.
+          </p>
+        </div>
+        <div class="step reveal">
+          <div class="step-num">4</div>
+          <h4>Enrolment</h4>
+          <p>
+            Upon acceptance, complete enrolment formalities and join the Ja'el
+            family!
+          </p>
+        </div>
+      </div>
+      <a href="#contact" class="btn-primary reveal"
+        ><span>Start Your Application</span></a
+      >
+    </section>
+
+    <!-- NEWS -->
+    <section class="news" id="news">
+      <div
+        style="
+          display: flex;
+          justify-content: space-between;
+          align-items: flex-end;
+        "
+      >
+        <div>
+          <div class="section-label"><span>Latest Updates</span></div>
+          <h2 class="section-title reveal">School <em>News</em></h2>
+        </div>
+        <a
+          href="#"
+          style="
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--crimson);
+            text-decoration: none;
+          "
+          >View All →</a
+        >
+      </div>
+      <div class="news-grid">
+        <a class="news-card reveal" href="#">
+          <div class="news-img">🏆</div>
+          <div class="news-body">
+            <div class="news-tag">Achievement</div>
+            <h3>
+              Ja'el Students Shine at the 2025 Regional Academic Excellence
+              Awards
+            </h3>
+            <p>
+              Our students brought home multiple awards in Mathematics, English,
+              and Science at the regional inter-school competition held in
+              Calabar.
+            </p>
+            <div class="news-date">February 2025</div>
+          </div>
+        </a>
+        <a class="news-card reveal" href="#">
+          <div class="news-img">🎉</div>
+          <div class="news-body">
+            <div class="news-tag">Events</div>
+            <h3>Annual Inter-House Sports Day Recap</h3>
+            <p>
+              A day of fun, sportsmanship, and school spirit as students
+              competed across track and field events.
+            </p>
+            <div class="news-date">January 2025</div>
+          </div>
+        </a>
+        <a class="news-card reveal" href="#">
+          <div class="news-img">📋</div>
+          <div class="news-body">
+            <div class="news-tag">Admissions</div>
+            <h3>2025/2026 Admissions Now Open</h3>
+            <p>
+              Applications for the new academic year are now being accepted for
+              all school levels.
+            </p>
+            <div class="news-date">January 2025</div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="testimonials">
+      <div class="section-label" style="justify-content: center">
+        <span>Parent Stories</span>
+      </div>
+      <h2 class="section-title reveal">What Our <em>Families</em> Say</h2>
+      <div class="testimonials-grid">
+        <div class="testimonial-card reveal">
+          <div class="stars">★★★★★</div>
+          <div class="testimonial-quote">"</div>
+          <p>
+            Ja'el Christian Schools has been the best decision we ever made for
+            our children. The teachers genuinely care, and the values instilled
+            here have shaped who my son is becoming.
+          </p>
+          <div class="testimonial-author">
+            <div class="author-avatar">AM</div>
+            <div class="author-info">
+              <strong>Mrs. Adaeze Mensah</strong>
+              <span>Parent of two students</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal">
+          <div class="stars">★★★★★</div>
+          <div class="testimonial-quote">"</div>
+          <p>
+            The spiritual grounding and academic rigor at Ja'el is unmatched. My
+            daughter is thriving — her love of learning and her character have
+            grown beautifully here.
+          </p>
+          <div class="testimonial-author">
+            <div class="author-avatar">CO</div>
+            <div class="author-info">
+              <strong>Mr. Chukwuma Okafor</strong>
+              <span>Parent of one student</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal">
+          <div class="stars">★★★★★</div>
+          <div class="testimonial-quote">"</div>
+          <p>
+            The staff's commitment to every child's holistic growth sets Ja'el
+            apart. This is more than a school — it is truly a community that
+            invests in your child's future.
+          </p>
+          <div class="testimonial-author">
+            <div class="author-avatar">FE</div>
+            <div class="author-info">
+              <strong>Dr. Funke Eze</strong>
+              <span>Parent & Alumni Board Member</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA BANNER -->
+    <div class="cta-banner" id="contact">
+      <div>
+        <h2>
+          Ready to Give Your Child an<br /><em>Exceptional Education?</em>
+        </h2>
+        <p>Schedule a school visit or speak with our admissions team today.</p>
+      </div>
+      <div
+        style="
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
+          align-items: flex-end;
+        "
+      >
+        <a href="#" class="btn-primary"><span>Schedule a Visit</span></a>
+        <p
+          style="
+            font-size: 0.72rem;
+            color: rgba(255, 255, 255, 0.4);
+            text-align: right;
+          "
+        >
+          📞 +234 000 000 0000<br />✉
+          <a
+            href="/cdn-cgi/l/email-protection"
+            class="__cf_email__"
+            data-cfemail="345d5a525b745e55515847575c5b5b58471a5150411a5a53"
+            >[email&#160;protected]</a
+          >
+        </p>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-top">
+        <div class="footer-brand">
+          <h2>Ja'el Christian Schools</h2>
+          <div class="tagline">...knowledge that transcends time.</div>
+          <p>
+            A premier faith-based institution in Calabar, Cross River State,
+            dedicated to nurturing academically excellent, spiritually grounded,
+            and morally upright young people since 2018.
+          </p>
+          <div class="footer-social">
+            <a href="#" class="social-btn">f</a>
+            <a href="#" class="social-btn">in</a>
+            <a href="#" class="social-btn">ig</a>
+            <a href="#" class="social-btn">yt</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Academic Programs</a></li>
+            <li><a href="#">Admissions</a></li>
+            <li><a href="#">Our Staff</a></li>
+            <li><a href="#">Gallery</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Student Life</h4>
+          <ul>
+            <li><a href="#">Clubs & Societies</a></li>
+            <li><a href="#">Sports</a></li>
+            <li><a href="#">Chapel & Devotions</a></li>
+            <li><a href="#">Competitions</a></li>
+            <li><a href="#">Events Calendar</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="#">78/110 White House, Calabar South, Calabar</a></li>
+            <li><a href="#">+234 000 000 0000</a></li>
+            <li>
+              <a href="#"
+                ><span
+                  class="__cf_email__"
+                  data-cfemail="6c05020a032c060d09001f0f040303001f4209081942020b"
+                  >[email&#160;protected]</span
+                ></a
+              >
+            </li>
+            <li><a href="#">School Hours: 7am – 4pm</a></li>
+            <li><a href="#">Parent Portal</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>
+          © 2025 Ja'el Christian Schools. All rights reserved. Built with
+          <span>♥</span> for education.
+        </p>
+        <div class="est-badge">
+          Est. 2018 · Calabar, Cross River State, Nigeria
+        </div>
+      </div>
+    </footer>
+
+    <script
+      data-cfasync="false"
+      src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"
+    ></script>
+    <script>
+      // ===== HAMBURGER / DRAWER =====
+      const hamburger = document.getElementById("hamburger");
+      const drawer = document.getElementById("mobileDrawer");
+      const overlay = document.getElementById("mobileOverlay");
+      const drawerClose = document.getElementById("drawerClose");
+      const drawerLinks = document.querySelectorAll(
+        ".drawer-link, .drawer-cta",
+      );
+
+      function openDrawer() {
+        drawer.classList.add("open");
+        overlay.style.display = "block";
+        requestAnimationFrame(() => overlay.classList.add("visible"));
+        hamburger.classList.add("open");
+        hamburger.setAttribute("aria-expanded", "true");
+        document.body.classList.add("drawer-open");
+      }
+
+      function closeDrawer() {
+        drawer.classList.remove("open");
+        overlay.classList.remove("visible");
+        setTimeout(() => {
+          overlay.style.display = "none";
+        }, 350);
+        hamburger.classList.remove("open");
+        hamburger.setAttribute("aria-expanded", "false");
+        document.body.classList.remove("drawer-open");
+      }
+
+      hamburger.addEventListener("click", () => {
+        if (drawer.classList.contains("open")) closeDrawer();
+        else openDrawer();
+      });
+
+      drawerClose.addEventListener("click", closeDrawer);
+      overlay.addEventListener("click", closeDrawer);
+
+      drawerLinks.forEach((link) => {
+        link.addEventListener("click", () => setTimeout(closeDrawer, 100));
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && drawer.classList.contains("open"))
+          closeDrawer();
+      });
+
+      // ===== SCROLL REVEAL =====
+      const revealElements = document.querySelectorAll(".reveal");
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              setTimeout(() => entry.target.classList.add("visible"), 100);
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.1, rootMargin: "0px 0px -50px 0px" },
+      );
+
+      revealElements.forEach((el) => observer.observe(el));
+
+      document
+        .querySelectorAll(
+          ".programs-grid, .values-grid, .admissions-steps, .testimonials-grid, .news-grid",
+        )
+        .forEach((grid) => {
+          const cards = grid.querySelectorAll(".reveal");
+          cards.forEach((card, i) => {
+            card.style.transitionDelay = `${i * 0.1}s`;
+          });
+        });
+
+      // ===== NAVBAR SCROLL SHRINK =====
+      window.addEventListener("scroll", () => {
+        document.querySelector("nav").style.height =
+          window.scrollY > 50 ? "60px" : "72px";
+      });
+    </script>
+  </body>
+</html>
